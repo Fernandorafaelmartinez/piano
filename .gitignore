@@ -24,3 +24,11 @@ __pycache__/
 .antlr/
 *.interp
 *.tokens
+
+# Archivos musicales generados
+salidas/
+
+# Pruebas automatizadas
+.pytest_cache/
+.coverage
+htmlcov/

@@ -7,19 +7,38 @@ programa
 elemento
     : NOTA
     | SILENCIO
+    | CANAL ENTERO
+    | CLAVE TEXTO
+    | INSTRUMENTO (TEXTO | ENTERO)
+    | TEMPO ENTERO
     ;
 // Palabras reservadas
-MAIN : 'Main';
-// Símbolos
-LLAVE_ABRE : '{';
-LLAVE_CIERRA : '}';
-// Notas musicales:
-// C4, D4, F#4, Bb4, C, E, etc.
+MAIN        : 'Main';
+CANAL       : 'canal';
+CLAVE       : 'clave';
+INSTRUMENTO : 'instrumento';
+TEMPO       : 'tempo';
+SILENCIO    : 'silencio' | 'R';
+// Simbolos
+LLAVE_ABRE  : '{' | '|:';
+LLAVE_CIERRA: '}' | ':|';
+// Notas musicales
 NOTA
     : [A-G] [#b]? [0-8]?
     ;
-// Silencio
-SILENCIO : 'R';
-// Ignorar espacios y saltos de línea
-WS : [ \t\r\n]+ -> skip;
-
+// Numeros enteros
+ENTERO
+    : [0-9]+
+    ;
+// Cadenas de texto
+TEXTO
+    : '"' ~["\r\n]* '"'
+    ;
+// Comentarios
+COMENTARIO
+    : '###' .*? '###' -> skip
+    ;
+// Ignorar espacios y saltos de linea
+WS
+    : [ \t\r\n]+ -> skip
+    ;
