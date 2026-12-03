@@ -1,0 +1,16 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.antlr
+.vscode
+.env
+.env.*
+salidas
+*.run
+*.run.sha256
+*.whl
+*.interp
+*.tokens
